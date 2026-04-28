@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Basic repo sanity check
+        run: |
+          echo "Running workflow validations"
+          test -f README.md
+          test -f .github/handoffs/handoff-matrix.yml
+          test -f .github/copilot-instructions.md

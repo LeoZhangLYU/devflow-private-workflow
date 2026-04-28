@@ -1,0 +1,33 @@
+version: 1
+workflow: software-delivery
+
+stages:
+  - id: plan
+    owner: planner
+    output:
+      - task-breakdown
+      - acceptance-criteria
+      - risk-list
+    handoff_to: coder
+
+  - id: implement
+    owner: coder
+    input:
+      - task-breakdown
+      - acceptance-criteria
+    output:
+      - code-change
+      - tests
+      - implementation-notes
+    handoff_to: reviewer
+
+  - id: review
+    owner: reviewer
+    input:
+      - code-change
+      - tests
+      - implementation-notes
+    output:
+      - review-report
+      - release-decision
+    handoff_to: done
