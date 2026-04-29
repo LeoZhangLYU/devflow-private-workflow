@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Administrator/AppData/Roaming/Code/User/globalStorage/**)",
+      "Read(//c/Users/Administrator/.claude/**)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('permissions', {}\\), indent=2, ensure_ascii=False\\)\\)\")"
+    ]
+  }
+}
