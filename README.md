@@ -1,5 +1,3 @@
-# DevFlow Private Workflow
-
 # 项目开发流程
 
 > 本文件描述从新需求提出到最终验收的完整开发流程。
@@ -48,6 +46,7 @@
 - 如「安全第一」：所有输入在边界处验证
 - 如「最小化变更」：不引入计划外改动
 - 如「测试驱动」：实现前先有 RED 测试
+
 **技术栈约束**
 - 语言版本
 - 框架及版本范围
@@ -297,7 +296,7 @@
 
 **产出物**：
 - `docs/testing/YYYY-MM-DD-<feature>-黑盒验收用例.md`（含功能断言 + 性能资源断言）
-- `tests/test_<feature>_blackbox.py`（与上述用例一一对应，初始状态为 RED）
+- `tests/test_<feature>_blackbox.<ext>`（与上述用例一一对应，初始状态为 RED，扩展名依 Constitution 选定的测试框架）
 
 ### 2.4 编码实现
 
@@ -508,10 +507,9 @@ git checkout -b hotfix/<name>
 ### 4.6 上线合并
 
 ```
-# 合并到 main，打 patch tag
+# 合并到 main，打 tag（tag 格式按 Constitution 约定）
 PR: hotfix/<name> → main
-打 tag：vX.Y.Z+1（patch 版本号递增）
-部署生产
+打 tag，部署生产
 
 # 必须同时回合到 dev，防止修复在下次发布时丢失
 PR: hotfix/<name> → dev
@@ -568,7 +566,7 @@ PR: hotfix/<name> → dev
 2. **流程链条优先级复审**：review `arch-flow-cases.md` 中各链条的优先级标注，根据本版本的业务变化更新（首次发布时完成初始标注）
 3. **Release 分支上仅允许**：bug 修复（走入口 D）、文档修正、版本号调整
 4. **发布验证**：在 staging 环境部署 release 分支，执行全量黑盒测试套件
-5. **合并与打标**：验证通过后合并到 `main`，打 tag `vX.Y.Z`，回合到 `dev`
+5. **合并与打标**：验证通过后合并到 `main`，按 Constitution 约定打 tag，回合到 `dev`
 6. **部署生产**：从 `main` 的 tag 部署到生产环境
 
 > **Release 分支的纪律**：release 分支不接受新功能，只接受修复。如果发现必须修改的功能性问题，评估是否阻断发布 — 阻断则在 release 分支上走入口 D 修复，不阻断则记录到下一轮迭代。
@@ -579,26 +577,20 @@ PR: hotfix/<name> → dev
 
 ## 六、入口 C：API 契约变更时
 
-API 端点、工作流、对象设计发生变更时，必须从第一章重新执行，不可直接跳到功能迭代：
+API 端点、工作流、对象设计发生变更时，重新执行第一章的 1.1 → 1.5，不可直接跳到功能迭代：
 
 1. 更新 `docs/architecture.md`（**1.1**）
-2. 重新执行规格覆盖分析，检查变更引发的新歧义或缺失（**1.2**）
+2. 重新执行规格覆盖分析（**1.2**），检查变更引发的新歧义或缺失
 3. 修订 Architecture 文档直到分析无重大问题（**1.3**）
-4. 更新基准测试套件（新增/修改/删除用例，**1.4**）
+4. 更新基准测试套件（新增 / 修改 / 删除用例，**1.4**）
 5. 如测试基础设施需要适配新结构，同步更新（**1.5**）
 6. 之后才进入功能迭代循环（入口 B）
-
-**产出物**：
-- `docs/architecture.md`（更新版）
-- `docs/testing/YYYY-MM-DD-架构规格覆盖分析.md`（更新版）
-- `docs/testing/arch-single-api-cases.md`（更新版）
-- `docs/testing/arch-flow-cases.md`（更新版）
-- `docs/testing/测试基础设施说明.md`（如有适配变更则更新）
-- `docs/testing/Data-Factory-规范与注册表.md`（如有实体变更则更新）
 
 > **警告**：API 契约变更后若不同步更新基准测试套件，旧测试会成为错误基准，回归防线失效。
 >
 > **Constitution 不在此入口修改**：若需修改 Constitution，需要独立的决策记录，不在常规开发流程内。
+
+**产出物**（更新版）：`docs/architecture.md`、`docs/testing/YYYY-MM-DD-架构规格覆盖分析.md`、`arch-single-api-cases.md`、`arch-flow-cases.md`，以及如有变更的基础设施文档。
 
 ---
 
