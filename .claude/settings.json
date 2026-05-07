@@ -3,7 +3,25 @@
     "allow": [
       "Read(//c/Users/Administrator/AppData/Roaming/Code/User/globalStorage/**)",
       "Read(//c/Users/Administrator/.claude/**)",
-      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('permissions', {}\\), indent=2, ensure_ascii=False\\)\\)\")"
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('permissions', {}\\), indent=2, ensure_ascii=False\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('README.md','utf8'\\);console.log\\(c.length\\);const m=c.match\\(/### 2\\\\.\\\\d/g\\);console.log\\(m\\);\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('README.md','utf8'\\);console.log\\('len:',c.length\\);const m=c.match\\(/### 2\\\\.\\\\d/g\\);console.log\\(m\\);\")",
+      "WebSearch",
+      "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('README.md','utf8'\\);console.log\\(c.slice\\(0,100\\)\\);\")",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.explainx.ai)",
+      "WebFetch(domain:linas.substack.com)",
+      "Bash(node)",
+      "Bash(grep -v \"^[0-9]*:\\\\`\")",
+      "Bash(grep -v \"^[0-9]*:[-|#\\\\`> ]\")",
+      "Bash(grep -v \"^[0-9]*:$\")",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('README.md','utf8'\\);const idx=c.indexOf\\('至少一名审查者'\\);console.log\\('at:',idx\\);if\\(idx>0\\)console.log\\(JSON.stringify\\(c.slice\\(idx-3,idx+80\\)\\)\\);\")",
+      "Bash(curl -v --proxy http://127.0.0.1:7890 https://github.com)",
+      "Bash(netstat -ano)"
     ]
-  }
+  },
+  "plansDirectory": ".claude/plans"
 }
