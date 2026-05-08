@@ -20,7 +20,25 @@
       "Skill(update-config:*)",
       "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('README.md','utf8'\\);const idx=c.indexOf\\('至少一名审查者'\\);console.log\\('at:',idx\\);if\\(idx>0\\)console.log\\(JSON.stringify\\(c.slice\\(idx-3,idx+80\\)\\)\\);\")",
       "Bash(curl -v --proxy http://127.0.0.1:7890 https://github.com)",
-      "Bash(netstat -ano)"
+      "Bash(netstat -ano)",
+      "Bash(rm -rf \"e:/devflow-private-workflow/docs/research/andrej-karpathy-skills/.git\")",
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(git commit -m ' *)",
+      "Bash(sed -n '325,327p' README.md)",
+      "Bash(sed -n '361,363p' README.md)",
+      "Bash(sed -n '373,375p' README.md)",
+      "Bash(xxd)",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e \"const fs=require\\('fs'\\);const b=fs.readFileSync\\('README.md'\\);console.log\\('size:',b.length\\);\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);const b=fs.readFileSync\\('README.md'\\);const s=b.toString\\('latin1'\\);console.log\\('size:',s.length\\);const idx=s.indexOf\\('mermaid'\\);console.log\\('mermaid at:',idx\\);\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);const b=fs.readFileSync\\('README.md'\\);console.log\\('first 50 bytes hex:',b.slice\\(0,50\\).toString\\('hex'\\)\\);\")",
+      "Bash(grep -v \"^[0-9]*:###\\\\|^[0-9]*:|\\\\|^[0-9]*:  \\\\|^[0-9]*:\\\\`\\\\`\\\\`\\\\|^[0-9]*:$\\\\|^[0-9]*:---\")",
+      "Bash(grep -v \"^[0-9]*:###\\\\|^[0-9]*:|\\\\|^[0-9]*:  \\\\|^[0-9]*:\\\\`\\\\`\\\\`\\\\|^[0-9]*:$\\\\|^[0-9]*:---\\\\|^[0-9]*:>\\\\|^[0-9]*:\\\\*\\\\*\")"
+    ],
+    "additionalDirectories": [
+      "e:\\devflow-private-workflow\\docs\\research\\andrej-karpathy-skills\\.git"
     ]
   },
   "plansDirectory": ".claude/plans"
