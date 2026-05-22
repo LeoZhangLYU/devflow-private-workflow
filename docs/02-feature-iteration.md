@@ -23,7 +23,7 @@
 - `docs/architecture.md`（若本 feature 需要新增或修改 API 端点 / 工作流，则同步更新）
 
 > **决策分支**：若本 feature 的设计涉及 API 契约变更（新增端点、修改请求/响应结构、调整工作流），
-> 则在提交 spec 之前**先走入口 C**（更新 Architecture 文档 → 重新覆盖分析 → 更新基准测试套件），
+> 则在提交 spec 之前**先执行设计变更流程**（见 [06-api-contract.md](06-api-contract.md)），
 > 完成后再继续 2.2。
 >
 > 若本 feature 只是实现 Architecture 中已定义的内容，无需 API 变更，则直接继续 2.2。

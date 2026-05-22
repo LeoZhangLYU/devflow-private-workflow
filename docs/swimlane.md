@@ -7,7 +7,7 @@ flowchart TD
         A1["1.1 创建 Architecture 文件"]
         A3["1.3 修订 Architecture 文件"]
         B1["2.1 需求探索与设计"]
-        C1["入口 C：更新 Architecture"]
+        C1["设计变更流程（06-api-contract.md）"]
         B10["2.10 PR 合并（架构师执行）"]
     end
 
@@ -45,7 +45,7 @@ flowchart TD
     A5 --> A6
     A6 --> B1
     B1 --> B2
-    B1 -->|API 契约变更| C1
+    B1 -->|涉及 Architecture 变更| C1
     C1 --> B2
     B2 --> B3
     B3 --> B4
