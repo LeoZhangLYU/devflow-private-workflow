@@ -1,14 +1,19 @@
 # 7.1 泳道图（按角色分工）
 
 ```mermaid
+---
+config:
+  sankey:
+    showValues: false
+---
 flowchart TD
     subgraph PA["产品 / 架构师"]
         A0["1.0 创建 Constitution"]
         A1["1.1 创建 Architecture 文件"]
         A3["1.3 修订 Architecture 文件"]
         B1["2.1 需求探索与设计"]
-        C1["设计变更流程（06-api-contract.md）"]
-        B10["2.10 PR 合并（架构师执行）"]
+        C1["设计变更流程\n(06-api-contract.md)"]
+        B10["2.10 PR 合并"]
     end
 
     subgraph DEV["开发者"]
