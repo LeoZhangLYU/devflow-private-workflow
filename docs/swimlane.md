@@ -30,6 +30,7 @@ flowchart TD
         B5["2.5 编码实现"]
         B6["2.6 规格合规审查"]
         B8["2.8 白盒测试"]
+        B9["2.9 范围限定黑盒回归"]
     end
 
     subgraph REV["架构师（审查）"]
@@ -37,15 +38,14 @@ flowchart TD
         B5R["架构师 APPROVED"]
         M4["dev → test 合并"]
         M6["合并 main + 打 tag\n回合 dev"]
+        MX["回归诊断\n(测试错误/架构错误)"]
     end
 
     subgraph CICD["CI / CD"]
         B5C["CI 门禁自动检查"]
-        B9["2.9 范围限定黑盒回归"]
         M1["里程碑验收：全量黑盒测试"]
         M5["staging 部署 + 全量黑盒"]
         M7["部署生产"]
-        MX["回归诊断\n(测试错误/架构错误)"]
     end
 
     A0 --> A1
@@ -82,6 +82,6 @@ flowchart TD
     M1 -->|规律性回归| MX
     M5 -->|存在失败| MX
     MX -->|测试错误| M1
-    MX -->|架构错误| C1
+    MX -->|架构错误| B0
     M6 --> M7
 ```
