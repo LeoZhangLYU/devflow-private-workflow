@@ -31,8 +31,31 @@
 
 **产出物**：`docs/constitution.md`
 
-> **Constitution 变更规则**：
-> Constitution 一旦确立，变更需要明确的决策记录。
+> **Constitution 变更规则**
+>
+> Constitution 一旦确立，变更属于治理级决策，不走常规 PR 流程。
+>
+> **触发条件**：以下情况需要变更 Constitution：
+> - 技术栈约束需要调整（如升级语言版本、更换框架）
+> - 开发原则需要修订（如新增安全要求、调整测试策略）
+> - 代码质量标准需要变更（如调整覆盖率阈值、修改 Lint 规则）
+>
+> **决策记录格式**：变更前必须先创建决策记录文件：
+>
+> 目录：`docs/constitution-changes/YYYY-MM-DD-<topic>.md`
+>
+> 固定字段：
+> - **变更内容**：Constitution 中哪一条发生了什么变化
+> - **变更原因**：为什么需要变更，背景和驱动力
+> - **影响评估**：哪些文档、配置、流程需要同步更新
+> - **决策者**：由谁批准（技术负责人）
+>
+> **同步义务**：Constitution 变更后，必须审查并同步以下内容：
+> - `docs/architecture.md`（技术选型部分是否仍符合新 Constitution）
+> - `branching.md` 的 CI 门禁（覆盖率阈值、Lint 规则是否需要更新）
+> - `docs/testing/测试基础设施说明.md`（测试框架、隔离策略是否受影响）
+> - 所有 `docs/specs/` 和 `docs/plans/` 中引用了被变更条目的文档
+>
 > Architecture 文档、spec、plan 都不得违反 Constitution。
 
 ### 1.1 创建 Architecture 文档
