@@ -1,6 +1,7 @@
 ---
 name: research-repo-sync
 description: 当需要对 docs/research 下各子仓库执行远端状态检查（ahead/behind/diverged）、可选安全拉取并输出中文变更汇总时使用。Use this skill whenever the user asks to check, compare, or sync docs/research repos with their remotes.
+disable-model-invocation: true
 ---
 
 # 研究仓库同步 skill
@@ -67,6 +68,12 @@ description: 当需要对 docs/research 下各子仓库执行远端状态检查�
   - 否则执行 `git -C "$repo" pull --ff-only`。
   - 记录 pull 前后 `HEAD` 与新增 commit。
 
+- `添加一个仓库 <url>`：将远程仓库克隆到 `docs/research/` 目录。
+  - 从 URL 推断本地目录名：取 `<owner>-<repo>` 格式（如 `https://github.com/lsdefine/GenericAgent` → `lsdefine-GenericAgent`）。
+  - 执行 `git clone <url> docs/research/<name>`。
+  - 克隆成功后输出：本地路径、分支、最新 3 条提交摘要、状态码 `OK`。
+  - 若目录已存在则报错并提示手动处理，不覆盖。
+
 ## 边界处理
 
 - **非 Git 目录**：报 `NOT_A_GIT_REPO` 并继续。
@@ -99,3 +106,4 @@ description: 当需要对 docs/research 下各子仓库执行远端状态检查�
 - "请运行 research-repo-sync，检查 docs/research 下所有仓库状态（默认只读）"
 - "research-repo-sync --pull：检查并拉取需要同步的仓库"
 - "只列出异常仓库：dirty/no-upstream/no-remote/diverged，并给建议"
+- "添加一个仓库 https://github.com/owner/repo"
